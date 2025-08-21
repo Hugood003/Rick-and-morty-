@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rick and Morty SPA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-green-600 text-white p-4 text-center text-2xl font-bold">
+    Personajes Rick and Morty 
+  </header>
+
+  <!-- Filtros -->
+  <section class="p-4 flex flex-col md:flex-row justify-center gap-4 bg-white shadow">
+    <input id="nameFilter" type="text" placeholder="Buscar por nombre..." class="border rounded p-2 w-full md:w-1/3">
+    
+    <select id="statusFilter" class="border rounded p-2">
+      <option value="">Estado</option>
+      <option value="alive">Alive</option>
+      <option value="dead">Dead</option>
+      <option value="unknown">Unknown</option>
+    </select>
+
+    <select id="genderFilter" class="border rounded p-2">
+      <option value="">Género</option>
+      <option value="female">Female</option>
+      <option value="male">Male</option>
+      <option value="genderless">Genderless</option>
+      <option value="unknown">Unknown</option>
+    </select>
+
+    <button id="applyFilters" class="bg-green-600 text-white px-4 py-2 rounded">Filtrar</button>
+  </section>
+
+  <!-- Resultados -->
+  <main id="characters" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6 flex-1">
+    <!-- Tarjetas renderizadas dinámicamente -->
+  </main>
+
+  <!-- Estados -->
+  <div id="loading" class="text-center text-gray-600 p-4 hidden">Cargando...</div>
+  <div id="noResults" class="text-center text-red-600 p-4 hidden">No se encontraron resultados</div>
+
+  <!-- Paginación -->
+  <footer class="flex justify-center gap-4 p-4">
+    <button id="prevBtn" disabled class="bg-gray-400 text-white px-4 py-2 rounded">Anterior</button>
+    <button id="nextBtn" disabled class="bg-gray-400 text-white px-4 py-2 rounded">Siguiente</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
